@@ -91,7 +91,10 @@ jobs:
 
       - name: Build APK
         run: |
-          godot --headless --path game --export-debug Android build/FootballManagerSim.apk
+          ls ~/.local/share/godot/templates/3.5.3.stable/
+          ls -l ~/.android/debug.keystore
+          godot --headless --path game --import
+          godot --headless --path game --export-debug Android build/FootballManagerSim.apk --verbose
 
       - name: Save APK
         uses: actions/upload-artifact@v4
