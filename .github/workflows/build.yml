@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/【entity-android¦canonical_name=Android】/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/【entity-android¦canonical_name=Android】/sdk
     steps:
       - name: Get code
         uses: actions/checkout@v4
@@ -18,12 +21,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android packages
+      - name: Set up 【entity-Android¦canonical_name=Android】 SDK
         run: |
-          sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls $ANDROID_HOME
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;【entity-android¦canonical_name=Android】-33" "build-tools;33.0.2"
 
       - name: Install Godot 3.5.3 by direct link
         run: |
@@ -44,14 +48,14 @@ jobs:
       - name: Create debug keystore and editor settings
         run: |
           mkdir -p ~/.config/godot
-          mkdir -p ~/.android
-          keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          mkdir -p ~/.【entity-android¦canonical_name=Android】
+          keytool -genkeypair -v -keystore ~/.【entity-android¦canonical_name=Android】/debug.keystore -storepass 【entity-android¦canonical_name=Android】 -alias androiddebugkey -keypass 【entity-android¦canonical_name=Android】 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=【entity-Android¦canonical_name=Android】 Debug,O=【entity-Android¦canonical_name=Android】,C=US"
           echo '[gd_resource type="EditorSettings" format=2]' > ~/.config/godot/editor_settings-3.tres
           echo '[resource]' >> ~/.config/godot/editor_settings-3.tres
-          echo 'export/android/android_sdk_path = "/usr/lib/android-sdk"' >> ~/.config/godot/editor_settings-3.tres
-          echo 'export/android/debug_keystore = "/home/runner/.android/debug.keystore"' >> ~/.config/godot/editor_settings-3.tres
-          echo 'export/android/debug_keystore_user = "androiddebugkey"' >> ~/.config/godot/editor_settings-3.tres
-          echo 'export/android/debug_keystore_pass = "android"' >> ~/.config/godot/editor_settings-3.tres
+          echo 'export/【entity-android¦canonical_name=Android】/android_sdk_path = "/usr/local/lib/【entity-android¦canonical_name=Android】/sdk"' >> ~/.config/godot/editor_settings-3.tres
+          echo 'export/【entity-android¦canonical_name=Android】/debug_keystore = "/home/runner/.【entity-android¦canonical_name=Android】/debug.keystore"' >> ~/.config/godot/editor_settings-3.tres
+          echo 'export/【entity-android¦canonical_name=Android】/debug_keystore_user = "androiddebugkey"' >> ~/.config/godot/editor_settings-3.tres
+          echo 'export/【entity-android¦canonical_name=Android】/debug_keystore_pass = "【entity-android¦canonical_name=Android】"' >> ~/.config/godot/editor_settings-3.tres
           cat ~/.config/godot/editor_settings-3.tres
 
       - name: Check files
