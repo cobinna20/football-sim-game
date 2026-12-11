@@ -3,7 +3,7 @@ extends Control
 var team_label: Label
 var content_label: Label
 var selected_team = ""
-var team_names = ["Arsenal", "【entity-Manchester City¦canonical_name=Manchester City】", "【entity-Real Madrid¦canonical_name=Real Madrid】", "【entity-Bayern Munich¦canonical_name=Bayern Munich】"]
+var team_names = ["【entity-Arsenal¦canonical_name=Arsenal】", "【entity-Manchester City¦canonical_name=Manchester City】", "【entity-Real Madrid¦canonical_name=Real Madrid】", "【entity-Bayern Munich¦canonical_name=Bayern Munich】"]
 
 func _ready():
 	build_ui()
@@ -23,7 +23,7 @@ func build_ui():
 	add_child(main_hbox)
 
 	var left_vbox = VBoxContainer.new()
-	left_vbox.custom_minimum_size = Vector2(360, 0)
+	left_vbox.rect_min_size = Vector2(360, 0)
 	main_hbox.add_child(left_vbox)
 
 	team_label = Label.new()
@@ -40,7 +40,7 @@ func build_ui():
 	for t in team_names:
 		var tb = Button.new()
 		tb.text = t
-		tb.custom_minimum_size = Vector2(340, 60)
+		tb.rect_min_size = Vector2(340, 60)
 		tb.connect("pressed", self, "_on_team_picked", [t])
 		left_vbox.add_child(tb)
 
@@ -57,7 +57,7 @@ func build_ui():
 	for b in buttons:
 		var btn = Button.new()
 		btn.text = b[0]
-		btn.custom_minimum_size = Vector2(340, 60)
+		btn.rect_min_size = Vector2(340, 60)
 		btn.connect("pressed", self, "_on_menu_pressed", [b[1]])
 		left_vbox.add_child(btn)
 
@@ -119,8 +119,8 @@ func show_squad(team: String):
 		text += "Goalkeeper: Ederson - 88\nDefender: Dias - 87\nMidfielder: Rodri - 89\nMidfielder: De Bruyne - 90\nStriker: Haaland - 91\nStriker: Foden - 88\n"
 	elif team == "Real Madrid":
 		text += "Goalkeeper: Courtois - 89\nDefender: Rudiger - 86\nMidfielder: Bellingham - 89\nMidfielder: Valverde - 87\nStriker: Vinicius - 90\nStriker: Mbappe - 91\n"
-	elif team == "【entity-Bayern Munich¦canonical_name=Bayern Munich】":
-		text += "Goalkeeper: Neuer - 87\nDefender: Upamecano - 83\nMidfielder: 【entity-Kimmich¦canonical_name=Kimmich】 - 88\nMidfielder: 【entity-Musiala¦canonical_name=Musiala】 - 89\nStriker: 【entity-Kane¦canonical_name=Harry Kane】 - 90\nStriker: 【entity-Sane¦canonical_name=Leroy Sané】 - 86\n"
+	elif team == "Bayern Munich":
+		text += "Goalkeeper: Neuer - 87\nDefender: Upamecano - 83\nMidfielder: Kimmich - 88\nMidfielder: Musiala - 89\nStriker: Kane - 90\nStriker: Sane - 86\n"
 	else:
 		text += "11 players ready for " + team + ".\nGoalkeeper, 4 Defenders, 4 Midfielders, 2 Strikers.\n"
 	text += "\nTap TACTICS to change formation, or PLAY MATCH to play."
