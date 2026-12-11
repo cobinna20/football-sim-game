@@ -47,7 +47,7 @@ func _on_Tactics_pressed():
 	info_label.text = "TACTICS: Tactics screen comes in next file. Team is " + str(GameData.get_selected_team()["name"])
 
 func _on_Transfer_pressed():
-	info_label.text = "TRANSFER: Transfer screen comes in next file. Budget is $" + str(GameData.budget)
+	get_tree().change_scene("res://Transfer.tscn")
 
 func _on_Training_pressed():
 	GameData.train_team(1)
