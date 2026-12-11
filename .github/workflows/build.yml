@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build 【entity-Android¦canonical_name=Android】 APK
 
 on:
   push:
@@ -11,17 +11,16 @@ jobs:
       - name: Get code
         uses: actions/checkout@v4
 
-      - name: Set up Java 11
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 11
+          java-version: 17
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 30
-          build-tools: 30.0.3
+          packages: 'platform-tools platforms;android-30 build-tools;30.0.3'
 
       - name: Install Godot 3.5.3 by direct link
         run: |
@@ -43,7 +42,7 @@ jobs:
         run: |
           keytool -genkey -v -keystore $HOME/debug.keystore -storetype JKS -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -d "CN=Android Debug,O=Android,C=US" -noprompt
           mkdir -p $HOME/.config/godot
-          printf 'config_version=4\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\nexport/android/force_system_keystore = true\n' "$ANDROID_SDK_ROOT" "$HOME/debug.keystore" > $HOME/.config/godot/editor_settings-3.tres
+          printf 'config_version=4\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/【entity-android¦canonical_name=Android】/debug_keystore_user = "androiddebugkey"\nexport/【entity-android¦canonical_name=Android】/debug_keystore_pass = "【entity-android¦canonical_name=Android】"\nexport/【entity-android¦canonical_name=Android】/force_system_keystore = true\n' "$ANDROID_SDK_ROOT" "$HOME/debug.keystore" > $HOME/.config/godot/editor_settings-3.tres
           cat $HOME/.config/godot/editor_settings-3.tres
           ls -l $HOME/debug.keystore
 
