@@ -1,10 +1,5 @@
 extends Control
 
-var day = 1
-var season = 1
-var budget = 50000000
-var morale = 70
-
 onready var info_label = $InfoLabel
 onready var btn_continue = $Scroll/MenuBox/BtnContinue
 onready var btn_squad = $Scroll/MenuBox/BtnSquad
@@ -30,44 +25,48 @@ func _ready():
 	update_info()
 
 func update_info():
-	info_label.text = "Season " + str(season) + " | Day " + str(day) + " | Budget: $" + str(budget) + " | Morale: " + str(morale)
+	var team = GameData.get_selected_team()
+	var team_name = "No Team"
+	if team.empty() == false:
+		team_name = str(team["name"])
+	info_label.text = "Team: " + team_name + " | Season " + str(GameData.season) + " | Day " + str(GameData.day) + " | Budget: $" + str(GameData.budget) + " | Morale: " + str(GameData.morale)
 
 func _on_Continue_pressed():
-	day += 1
-	if day > 365:
-		day = 1
-		season += 1
-		budget += 10000000
-	morale = clamp(morale + randi() % 5 - 2, 40, 99)
+	GameData.day += 1
+	if GameData.day > 365:
+		GameData.day = 1
+		GameData.season += 1
+		GameData.budget += 10000000
+	GameData.morale = clamp(GameData.morale + randi() % 5 - 2, 40, 99)
 	update_info()
 
 func _on_Squad_pressed():
-	info_label.text = "SQUAD: Squad screen comes in File 4. Morale is " + str(morale)
+	get_tree().change_scene("res://Squad.tscn")
 
 func _on_Tactics_pressed():
-	info_label.text = "TACTICS: You use 4-3-3, Attacking, High Press. Change it in File 5."
+	info_label.text = "TACTICS: Tactics screen comes in next file. Team is " + str(GameData.get_selected_team()["name"])
 
 func _on_Transfer_pressed():
-	info_label.text = "TRANSFER: Market opens in File 6. Budget is $" + str(budget)
+	info_label.text = "TRANSFER: Transfer screen comes in next file. Budget is $" + str(GameData.budget)
 
 func _on_Training_pressed():
-	morale = clamp(morale + 3, 40, 99)
-	info_label.text = "TRAINING DONE: Morale +3. Now morale is " + str(morale)
+	GameData.train_team(1)
+	info_label.text = "TRAINING DONE: Rating +1, Fitness -5. Morale is now " + str(GameData.morale)
 	update_info()
 
 func _on_Match_pressed():
-	info_label.text = "MATCH: Match sim comes in File 7. Get ready."
+	info_label.text = "MATCH: Match sim comes in next file. Get ready."
 
 func _on_Table_pressed():
-	info_label.text = "TABLE: League table comes in File 8. Season " + str(season) + ", Day " + str(day)
+	info_label.text = "TABLE: League table comes in next file. Season " + str(GameData.season) + ", Day " + str(GameData.day)
 
 func _on_Finances_pressed():
-	info_label.text = "FINANCES: Budget is $" + str(budget) + ". Morale is " + str(morale)
+	info_label.text = "FINANCES: Budget is $" + str(GameData.budget) + ". Morale is " + str(GameData.morale)
 
 func _on_Save_pressed():
-	var data = {"day": day, "season": season, "budget": budget, "morale": morale}
+	var data = {"day": GameData.day, "season": GameData.season, "budget": GameData.budget, "morale": GameData.morale, "team": GameData.selected_team_index}
 	var file = File.new()
 	file.open("user://save.json", File.WRITE)
 	file.store_string(to_json(data))
 	file.close()
-	info_label.text = "GAME SAVED: Season " + str(season) + ", Day " + str(day)
+	info_label.text = "GAME SAVED: Season " + str(GameData.season) + ", Day " + str(GameData.day)
