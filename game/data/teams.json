@@ -1,0 +1,92 @@
+{
+  "teams": [
+    {
+      "name": "Arsenal",
+      "league": "Premier League",
+      "formation": "4-3-3",
+      "players": [
+        {"name": "Raya", "pos": "GK", "rating": 84, "age": 29, "wage": 120000, "value": 35000000, "fitness": 95, "morale": 75},
+        {"name": "Kepa", "pos": "GK", "rating": 82, "age": 31, "wage": 80000, "value": 12000000, "fitness": 92, "morale": 70},
+        {"name": "Saliba", "pos": "DF", "rating": 86, "age": 24, "wage": 190000, "value": 80000000, "fitness": 94, "morale": 78},
+        {"name": "Gabriel", "pos": "DF", "rating": 85, "age": 27, "wage": 180000, "value": 70000000, "fitness": 93, "morale": 76},
+        {"name": "Timber", "pos": "DF", "rating": 83, "age": 24, "wage": 120000, "value": 45000000, "fitness": 90, "morale": 72},
+        {"name": "White", "pos": "DF", "rating": 82, "age": 28, "wage": 130000, "value": 38000000, "fitness": 91, "morale": 71},
+        {"name": "Calafiori", "pos": "DF", "rating": 82, "age": 23, "wage": 110000, "value": 40000000, "fitness": 89, "morale": 70},
+        {"name": "Rice", "pos": "MF", "rating": 87, "age": 26, "wage": 240000, "value": 100000000, "fitness": 95, "morale": 80},
+        {"name": "Odegaard", "pos": "MF", "rating": 88, "age": 27, "wage": 240000, "value": 110000000, "fitness": 93, "morale": 82},
+        {"name": "Zubimendi", "pos": "MF", "rating": 84, "age": 26, "wage": 160000, "value": 60000000, "fitness": 92, "morale": 74},
+        {"name": "Merino", "pos": "MF", "rating": 82, "age": 29, "wage": 130000, "value": 35000000, "fitness": 90, "morale": 71},
+        {"name": "Saka", "pos": "FW", "rating": 88, "age": 24, "wage": 220000, "value": 130000000, "fitness": 94, "morale": 83},
+        {"name": "Gyokeres", "pos": "FW", "rating": 85, "age": 27, "wage": 200000, "value": 75000000, "fitness": 93, "morale": 77},
+        {"name": "【entity-Martinelli¦canonical_name=Gabriel Martinelli】", "pos": "FW", "rating": 82, "age": 24, "wage": 150000, "value": 50000000, "fitness": 92, "morale": 72},
+        {"name": "Eze", "pos": "FW", "rating": 83, "age": 27, "wage": 140000, "value": 55000000, "fitness": 91, "morale": 73}
+      ]
+    },
+    {
+      "name": "【entity-Manchester City¦canonical_name=Manchester City】",
+      "league": "Premier League",
+      "formation": "4-3-3",
+      "players": [
+        {"name": "【entity-Donnarumma¦canonical_name=Donnarumma】", "pos": "GK", "rating": 88, "age": 26, "wage": 200000, "value": 40000000, "fitness": 95, "morale": 78},
+        {"name": "【entity-Trafford¦canonical_name=James Trafford】", "pos": "GK", "rating": 82, "age": 23, "wage": 90000, "value": 25000000, "fitness": 92, "morale": 70},
+        {"name": "【entity-Dias¦canonical_name=Rúben Dias】", "pos": "DF", "rating": 86, "age": 28, "wage": 200000, "value": 70000000, "fitness": 93, "morale": 76},
+        {"name": "【entity-Gvardiol¦canonical_name=Gvardiol】", "pos": "DF", "rating": 84, "age": 23, "wage": 170000, "value": 75000000, "fitness": 94, "morale": 75},
+        {"name": "【entity-Ake¦canonical_name=Nathan Ake】", "pos": "DF", "rating": 83, "age": 30, "wage": 150000, "value": 35000000, "fitness": 90, "morale": 71},
+        {"name": "【entity-Stones¦canonical_name=John Stones】", "pos": "DF", "rating": 83, "age": 31, "wage": 220000, "value": 30000000, "fitness": 88, "morale": 70},
+        {"name": "【entity-Nunes¦canonical_name=Matheus Nunes】", "pos": "DF", "rating": 81, "age": 27, "wage": 120000, "value": 35000000, "fitness": 91, "morale": 70},
+        {"name": "Rodri", "pos": "MF", "rating": 89, "age": 29, "wage": 280000, "value": 120000000, "fitness": 94, "morale": 80},
+        {"name": "【entity-Bernardo¦canonical_name=Bernardo Silva】", "pos": "MF", "rating": 85, "age": 31, "wage": 250000, "value": 50000000, "fitness": 92, "morale": 76},
+        {"name": "【entity-Foden¦canonical_name=Foden】", "pos": "MF", "rating": 86, "age": 25, "wage": 230000, "value": 110000000, "fitness": 93, "morale": 78},
+        {"name": "【entity-Reijnders¦canonical_name=Reijnders】", "pos": "MF", "rating": 84, "age": 27, "wage": 170000, "value": 65000000, "fitness": 92, "morale": 73},
+        {"name": "【entity-Haaland¦canonical_name=Haaland】", "pos": "FW", "rating": 90, "age": 25, "wage": 350000, "value": 180000000, "fitness": 95, "morale": 84},
+        {"name": "【entity-Marmoush¦canonical_name=Marmoush】", "pos": "FW", "rating": 84, "age": 26, "wage": 160000, "value": 60000000, "fitness": 92, "morale": 74},
+        {"name": "【entity-Doku¦canonical_name=Jérémy Doku】", "pos": "FW", "rating": 83, "age": 23, "wage": 140000, "value": 60000000, "fitness": 93, "morale": 73},
+        {"name": "【entity-Savinho¦canonical_name=Savinho】", "pos": "FW", "rating": 82, "age": 21, "wage": 110000, "value": 50000000, "fitness": 92, "morale": 71}
+      ]
+    },
+    {
+      "name": "【entity-Real Madrid¦canonical_name=Real Madrid】",
+      "league": "La Liga",
+      "formation": "4-3-3",
+      "players": [
+        {"name": "【entity-Courtois¦canonical_name=Courtois】", "pos": "GK", "rating": 89, "age": 33, "wage": 240000, "value": 35000000, "fitness": 94, "morale": 79},
+        {"name": "Lunin", "pos": "GK", "rating": 83, "age": 26, "wage": 100000, "value": 20000000, "fitness": 92, "morale": 71},
+        {"name": "Militao", "pos": "DF", "rating": 84, "age": 27, "wage": 190000, "value": 50000000, "fitness": 91, "morale": 73},
+        {"name": "Huijsen", "pos": "DF", "rating": 83, "age": 20, "wage": 110000, "value": 60000000, "fitness": 93, "morale": 74},
+        {"name": "Carvajal", "pos": "DF", "rating": 85, "age": 33, "wage": 200000, "value": 25000000, "fitness": 90, "morale": 75},
+        {"name": "Alexander-Arnold", "pos": "DF", "rating": 85, "age": 27, "wage": 230000, "value": 70000000, "fitness": 92, "morale": 76},
+        {"name": "Carreras", "pos": "DF", "rating": 82, "age": 22, "wage": 100000, "value": 35000000, "fitness": 92, "morale": 71},
+        {"name": "Valverde", "pos": "MF", "rating": 87, "age": 27, "wage": 250000, "value": 110000000, "fitness": 95, "morale": 80},
+        {"name": "【entity-Tchouameni¦canonical_name=Tchouameni】", "pos": "MF", "rating": 84, "age": 25, "wage": 190000, "value": 75000000, "fitness": 93, "morale": 74},
+        {"name": "【entity-Bellingham¦canonical_name=Bellingham】", "pos": "MF", "rating": 88, "age": 22, "wage": 260000, "value": 150000000, "fitness": 94, "morale": 82},
+        {"name": "【entity-Camavinga¦canonical_name=Camavinga】", "pos": "MF", "rating": 83, "age": 23, "wage": 160000, "value": 70000000, "fitness": 92, "morale": 73},
+        {"name": "【entity-Mbappe¦canonical_name=Mbappe】", "pos": "FW", "rating": 91, "age": 27, "wage": 380000, "value": 180000000, "fitness": 95, "morale": 85},
+        {"name": "【entity-Vinicius¦canonical_name=Vinícius Júnior】", "pos": "FW", "rating": 90, "age": 25, "wage": 340000, "value": 170000000, "fitness": 94, "morale": 83},
+        {"name": "【entity-Rodrygo¦canonical_name=Rodrygo】", "pos": "FW", "rating": 85, "age": 24, "wage": 200000, "value": 90000000, "fitness": 93, "morale": 76},
+        {"name": "【entity-Arda Guler¦canonical_name=Arda Guler】", "pos": "FW", "rating": 82, "age": 20, "wage": 90000, "value": 45000000, "fitness": 91, "morale": 72}
+      ]
+    },
+    {
+      "name": "【entity-Bayern Munich¦canonical_name=Bayern Munich】",
+      "league": "Bundesliga",
+      "formation": "4-2-3-1",
+      "players": [
+        {"name": "【entity-Neuer¦canonical_name=Neuer】", "pos": "GK", "rating": 86, "age": 39, "wage": 210000, "value": 8000000, "fitness": 90, "morale": 76},
+        {"name": "【entity-Urbig¦canonical_name=Urbig】", "pos": "GK", "rating": 80, "age": 22, "wage": 60000, "value": 15000000, "fitness": 92, "morale": 70},
+        {"name": "【entity-Upamecano¦canonical_name=Upamecano】", "pos": "DF", "rating": 84, "age": 27, "wage": 180000, "value": 55000000, "fitness": 92, "morale": 74},
+        {"name": "【entity-Tah¦canonical_name=Jonathan Tah】", "pos": "DF", "rating": 83, "age": 29, "wage": 170000, "value": 40000000, "fitness": 91, "morale": 72},
+        {"name": "【entity-Davies¦canonical_name=Alphonso Davies】", "pos": "DF", "rating": 84, "age": 25, "wage": 190000, "value": 60000000, "fitness": 93, "morale": 75},
+        {"name": "【entity-Stanisic¦canonical_name=Josip Stanisic】", "pos": "DF", "rating": 82, "age": 25, "wage": 110000, "value": 35000000, "fitness": 91, "morale": 71},
+        {"name": "【entity-Kim¦canonical_name=Kim Min-jae】", "pos": "DF", "rating": 83, "age": 29, "wage": 180000, "value": 40000000, "fitness": 91, "morale": 72},
+        {"name": "【entity-Kimmich¦canonical_name=Kimmich】", "pos": "MF", "rating": 87, "age": 30, "wage": 250000, "value": 70000000, "fitness": 94, "morale": 79},
+        {"name": "【entity-Goretzka¦canonical_name=Goretzka】", "pos": "MF", "rating": 83, "age": 30, "wage": 200000, "value": 35000000, "fitness": 91, "morale": 73},
+        {"name": "【entity-Pavlovic¦canonical_name=Aleksandar Pavlovic】", "pos": "MF", "rating": 82, "age": 21, "wage": 90000, "value": 45000000, "fitness": 92, "morale": 72},
+        {"name": "【entity-Musiala¦canonical_name=Musiala】", "pos": "MF", "rating": 88, "age": 22, "wage": 240000, "value": 140000000, "fitness": 93, "morale": 81},
+        {"name": "Kane", "pos": "FW", "rating": 90, "age": 32, "wage": 300000, "value": 90000000, "fitness": 93, "morale": 82},
+        {"name": "Olise", "pos": "FW", "rating": 87, "age": 23, "wage": 190000, "value": 110000000, "fitness": 94, "morale": 80},
+        {"name": "Diaz", "pos": "FW", "rating": 84, "age": 28, "wage": 180000, "value": 65000000, "fitness": 92, "morale": 75},
+        {"name": "Coman", "pos": "FW", "rating": 82, "age": 29, "wage": 170000, "value": 35000000, "fitness": 90, "morale": 71}
+      ]
+    }
+  ]
+}
