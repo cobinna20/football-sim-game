@@ -1,4 +1,4 @@
-name: Build 【entity-Android¦canonical_name=Android】 APK
+name: Build Android APK
 
 on:
   push:
@@ -40,9 +40,9 @@ jobs:
 
       - name: Create debug keystore and editor settings
         run: |
-          keytool -genkey -v -keystore $HOME/debug.keystore -storetype JKS -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -d "CN=Android Debug,O=Android,C=US" -noprompt
+          keytool -genkeypair -v -keystore $HOME/debug.keystore -storetype JKS -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
           mkdir -p $HOME/.config/godot
-          printf 'config_version=4\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/【entity-android¦canonical_name=Android】/debug_keystore_user = "androiddebugkey"\nexport/【entity-android¦canonical_name=Android】/debug_keystore_pass = "【entity-android¦canonical_name=Android】"\nexport/【entity-android¦canonical_name=Android】/force_system_keystore = true\n' "$ANDROID_SDK_ROOT" "$HOME/debug.keystore" > $HOME/.config/godot/editor_settings-3.tres
+          printf 'config_version=4\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\nexport/android/force_system_keystore = true\n' "$ANDROID_SDK_ROOT" "$HOME/debug.keystore" > $HOME/.config/godot/editor_settings-3.tres
           cat $HOME/.config/godot/editor_settings-3.tres
           ls -l $HOME/debug.keystore
 
