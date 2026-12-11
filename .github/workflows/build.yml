@@ -93,7 +93,7 @@ jobs:
         run: |
           ls ~/.local/share/godot/templates/3.5.3.stable/
           ls -l ~/.android/debug.keystore
-          godot --headless --path game --import
+          timeout 90 godot --headless --path game --import || true
           godot --headless --path game --export-debug Android build/FootballManagerSim.apk --verbose
 
       - name: Save APK
