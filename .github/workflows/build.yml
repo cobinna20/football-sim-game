@@ -11,12 +11,22 @@ jobs:
       - name: Get code
         uses: actions/checkout@v4
 
-      - name: Install Godot 3.5.3
-        uses: chickensoft-games/setup-godot@v1
-        with:
-          version: 3.5.3-stable
-          use-dotnet: false
-          include-templates: true
+      - name: Install Godot 3.5.3 by direct link
+        run: |
+          mkdir -p /tmp/godot
+          wget -q https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_linux_headless.64.zip -O /tmp/godot/godot.zip
+          unzip -q /tmp/godot/godot.zip -d /tmp/godot
+          sudo mv /tmp/godot/Godot_v3.5.3-stable_linux_headless.64 /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+          godot --version
+
+      - name: Install export templates
+        run: |
+          mkdir -p ~/.local/share/godot/templates/3.5.3.stable
+          wget -q https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          cp -r /tmp/templates/templates/* ~/.local/share/godot/templates/3.5.3.stable/
+          ls ~/.local/share/godot/templates/3.5.3.stable/
 
       - name: Check files
         run: ls -R game && cat game/project.godot
