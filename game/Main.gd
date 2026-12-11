@@ -59,7 +59,7 @@ func _on_Table_pressed():
 	get_tree().change_scene("res://Table.tscn")
 
 func _on_Finances_pressed():
-	info_label.text = "FINANCES: Budget is $" + str(GameData.budget) + ". Morale is " + str(GameData.morale)
+	get_tree().change_scene("res://Finances.tscn")
 
 func _on_Save_pressed():
 	var data = {"day": GameData.day, "season": GameData.season, "budget": GameData.budget, "morale": GameData.morale, "team": GameData.selected_team_index}
