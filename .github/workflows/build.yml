@@ -22,8 +22,11 @@ jobs:
         run: |
           echo $ANDROID_HOME
           ls $ANDROID_HOME
-          yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          SDKMGR=$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -n 1)
+          echo "Found sdkmanager at $SDKMGR"
+          ls -l $SDKMGR
+          yes | $SDKMGR --licenses || true
+          $SDKMGR "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
       - name: Install Godot 3.5.3 by direct link
         run: |
