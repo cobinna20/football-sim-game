@@ -21,3 +21,6 @@ vram_compression/import_etc="true"
 
 [physics]
 common/run_physics_separately=true
+
+[autoload]
+GameData="*res://GameData.gd"
