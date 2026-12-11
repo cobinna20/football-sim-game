@@ -44,7 +44,7 @@ func _on_Squad_pressed():
 	get_tree().change_scene("res://Squad.tscn")
 
 func _on_Tactics_pressed():
-	info_label.text = "TACTICS: Tactics screen comes in next file. Team is " + str(GameData.get_selected_team()["name"])
+	get_tree().change_scene("res://Tactics.tscn")
 
 func _on_Transfer_pressed():
 	get_tree().change_scene("res://Transfer.tscn")
