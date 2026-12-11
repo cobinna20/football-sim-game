@@ -34,7 +34,9 @@ jobs:
           unzip Godot_v3.5.3-stable_linux_headless.64.zip
           chmod +x Godot_v3.5.3-stable_linux_headless.64
           sudo mv Godot_v3.5.3-stable_linux_headless.64 /usr/local/bin/godot
-          godot --version
+          ls -l /usr/local/bin/godot
+          godot --version || true
+          godot --headless --version || true
 
       - name: Install export templates
         run: |
