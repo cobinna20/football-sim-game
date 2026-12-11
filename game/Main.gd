@@ -50,9 +50,7 @@ func _on_Transfer_pressed():
 	get_tree().change_scene("res://Transfer.tscn")
 
 func _on_Training_pressed():
-	GameData.train_team(1)
-	info_label.text = "TRAINING DONE: Rating +1, Fitness -5. Morale is now " + str(GameData.morale)
-	update_info()
+	get_tree().change_scene("res://Training.tscn")
 
 func _on_Match_pressed():
 	get_tree().change_scene("res://Match.tscn")
