@@ -88,13 +88,18 @@ jobs:
       - name: Make build folder
         run: |
           mkdir -p build
+          mkdir -p game/build
+          ls -l build
+          ls -l game/build
 
       - name: Build APK
         run: |
           ls ~/.local/share/godot/templates/3.5.3.stable/
           ls -l ~/.android/debug.keystore
           timeout 90 godot --headless --path game --import || true
-          godot --headless --path game --export-debug Android build/FootballManagerSim.apk --verbose
+          godot --headless --path game --export-debug Android $GITHUB_WORKSPACE/build/FootballManagerSim.apk --verbose
+          ls -lh build/
+          ls -lh game/build/ || true
 
       - name: Save APK
         uses: actions/upload-artifact@v4
