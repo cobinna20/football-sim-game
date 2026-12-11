@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Get code
         uses: actions/checkout@v4
@@ -18,7 +18,6 @@ jobs:
           unzip -q /tmp/godot/godot.zip -d /tmp/godot
           sudo mv /tmp/godot/Godot_v3.5.3-stable_linux_headless.64 /usr/local/bin/godot
           sudo chmod +x /usr/local/bin/godot
-          godot --version
 
       - name: Install export templates
         run: |
