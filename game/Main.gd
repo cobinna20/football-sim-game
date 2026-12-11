@@ -55,7 +55,7 @@ func _on_Training_pressed():
 	update_info()
 
 func _on_Match_pressed():
-	info_label.text = "MATCH: Match sim comes in next file. Get ready."
+	get_tree().change_scene("res://Match.tscn")
 
 func _on_Table_pressed():
 	info_label.text = "TABLE: League table comes in next file. Season " + str(GameData.season) + ", Day " + str(GameData.day)
