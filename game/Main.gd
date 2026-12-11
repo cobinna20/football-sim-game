@@ -56,7 +56,7 @@ func _on_Match_pressed():
 	get_tree().change_scene("res://Match.tscn")
 
 func _on_Table_pressed():
-	info_label.text = "TABLE: League table comes in next file. Season " + str(GameData.season) + ", Day " + str(GameData.day)
+	get_tree().change_scene("res://Table.tscn")
 
 func _on_Finances_pressed():
 	info_label.text = "FINANCES: Budget is $" + str(GameData.budget) + ". Morale is " + str(GameData.morale)
