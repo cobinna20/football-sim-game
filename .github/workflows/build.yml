@@ -1,4 +1,4 @@
-name: Build 【entity-Android¦canonical_name=Android】 APK
+name: Build Android APK
 
 on:
   push:
@@ -7,11 +7,45 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    container:
-      image: barichello/godot-ci:3.5.3
     steps:
       - name: Get code
         uses: actions/checkout@v4
+
+      - name: Set up Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 30
+          build-tools: 30.0.3
+
+      - name: Install Godot 3.5.3 by direct link
+        run: |
+          mkdir -p /tmp/godot
+          wget -q https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_linux_headless.64.zip -O /tmp/godot/godot.zip
+          unzip -q /tmp/godot/godot.zip -d /tmp/godot
+          sudo mv /tmp/godot/Godot_v3.5.3-stable_linux_headless.64 /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+
+      - name: Install export templates
+        run: |
+          mkdir -p ~/.local/share/godot/templates/3.5.3.stable
+          wget -q https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          cp -r /tmp/templates/templates/* ~/.local/share/godot/templates/3.5.3.stable/
+          ls ~/.local/share/godot/templates/3.5.3.stable/
+
+      - name: Create debug keystore and editor settings
+        run: |
+          keytool -genkey -v -keystore $HOME/debug.keystore -storetype JKS -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -d "CN=Android Debug,O=Android,C=US" -noprompt
+          mkdir -p $HOME/.config/godot
+          printf 'config_version=4\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\nexport/android/force_system_keystore = true\n' "$ANDROID_SDK_ROOT" "$HOME/debug.keystore" > $HOME/.config/godot/editor_settings-3.tres
+          cat $HOME/.config/godot/editor_settings-3.tres
+          ls -l $HOME/debug.keystore
 
       - name: Check files
         run: ls -R game && cat game/project.godot
